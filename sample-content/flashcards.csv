@@ -1,0 +1,11 @@
+front,back,topic,difficulty
+Token,"A unit of text a model reads and writes, often part of a word.",LLMs,BEGINNER
+Prompt,The input and instructions given to a model.,Prompt engineering,BEGINNER
+Context window,The maximum number of tokens the model can consider at once.,LLMs,BEGINNER
+Embedding,A vector of numbers representing meaning.,Embeddings,BEGINNER
+RAG,"Retrieve relevant documents, then generate an answer using them.",RAG,BEGINNER
+Hallucination,Plausible output that is false or unsupported.,Hallucinations,BEGINNER
+Temperature,Controls how random token selection is.,LLMs,BEGINNER
+Self-attention,Lets each token weigh the other tokens in the sequence.,Transformers,BEGINNER
+Fine-tuning,Further training a model on task-specific examples.,LLMs,BEGINNER
+AI agent,A system that uses a model to choose actions and tools toward a goal.,AI agents,BEGINNER

@@ -1,0 +1,3 @@
+prompt,option1,option2,option3,option4,correct,explanation,topic,difficulty,classification
+What does a generative AI model mainly do?,Creates new content learned from patterns in data,Only stores and retrieves database rows,Compresses files to save disk space,Blocks network attacks,1,"Generative models produce new text, images, audio or code based on patterns learned in training.",Generative AI,BEGINNER,ORIGINAL
+What is a token in a large language model?,A unit of text such as a word or part of a word,A password for the model,One full paragraph,A GPU memory chip,1,"Text is split into tokens, which are often parts of words.",LLMs,BEGINNER,ORIGINAL

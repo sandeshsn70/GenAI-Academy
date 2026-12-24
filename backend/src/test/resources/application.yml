@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/genai_academy_test}
+    username: ${TEST_DB_USERNAME:genai}
+    password: ${TEST_DB_PASSWORD:genai_local_pw}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+app:
+  auth: {mode: local, admin-username: admin, admin-password: test-password-123, cognito-issuer: "", cognito-client-id: "", student-username: student, student-password: student-password-123}
+  execution: {url: "", token: ""}
+  cors-origins: http://localhost:5500
+  content-base-url: http://127.0.0.1:8080
+  preview-secret: test-secret-only
+  rate-limit-per-minute: 10000
+  time-zone: Asia/Kolkata
+  seed-sample: true
+  storage: {type: local, local-dir: target/test-assets, s3-bucket: "", s3-region: ap-south-1, max-html-bytes: 2097152}

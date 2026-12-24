@@ -1,0 +1,5 @@
+backend/target/
+backend/data/
+.env
+*.log
+__pycache__/

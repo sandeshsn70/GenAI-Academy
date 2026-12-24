@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 01 placeholder</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;padding:24px;
+       background:#0b1020;color:#e8ebff;font-family:system-ui,sans-serif}
+  p{margin:0;color:#aab1d6}
+  #out{font-size:clamp(1.3rem,4vw,2.4rem);min-height:3em}
+  button{justify-self:center;border:0;border-radius:10px;padding:12px 22px;font-size:1rem;color:#fff;cursor:pointer;
+         background:linear-gradient(90deg,#7c5cff,#3b82f6)}
+</style>
+</head>
+<body>
+  <p>PLACEHOLDER visualizer. Upload your own day01.html to replace it.</p>
+  <div id="out" aria-live="polite">Generative AI</div>
+  <button id="next">Predict next token</button>
+  <p>An illustration with a fixed sentence, not a real model.</p>
+<script>
+  const tokens = [" creates", " new", " content", " one", " token", " at", " a", " time."];
+  const out = document.getElementById("out"), btn = document.getElementById("next");
+  let i = 0;
+  btn.onclick = () => {
+    if (i === tokens.length) { i = 0; out.textContent = "Generative AI"; btn.textContent = "Predict next token"; return; }
+    out.textContent += tokens[i++];
+    if (i === tokens.length) btn.textContent = "Start again";
+  };
+</script>
+</body>
+</html>

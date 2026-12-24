@@ -1,0 +1,19 @@
+[Unit]
+Description=GenAI Academy API
+After=network.target
+
+[Service]
+User=genai
+EnvironmentFile=/etc/genai-academy.env
+ExecStart=/usr/bin/java -Xmx384m -jar /opt/genai-academy/genai-academy.jar --server.address=127.0.0.1
+Restart=always
+StandardOutput=append:/var/log/genai-academy/app.log
+StandardError=append:/var/log/genai-academy/app.log
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/log/genai-academy
+
+[Install]
+WantedBy=multi-user.target

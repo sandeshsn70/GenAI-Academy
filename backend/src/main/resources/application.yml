@@ -1,0 +1,49 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+  compression:
+    enabled: true
+    mime-types: application/json,text/html
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/genai_academy}
+    username: ${DB_USERNAME:genai}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:8}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 4MB
+management:
+  endpoints.web.exposure.include: health
+app:
+  auth:
+    mode: ${AUTH_MODE:local}            # local | cognito
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-password: ${ADMIN_PASSWORD:}
+    cognito-issuer: ${COGNITO_ISSUER:}  # https://cognito-idp.<region>.amazonaws.com/<poolId>
+    cognito-client-id: ${COGNITO_CLIENT_ID:}
+    student-username: ${STUDENT_USERNAME:student}
+    student-password: ${STUDENT_PASSWORD:}   # local mode only; blank = no local student
+  cors-origins: ${CORS_ORIGINS:http://localhost:5500}
+  content-base-url: ${CONTENT_BASE_URL:http://127.0.0.1:8080}
+  preview-secret: ${PREVIEW_SECRET:}    # blank = random per start
+  rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:240}
+  time-zone: ${APP_TIME_ZONE:Asia/Kolkata}
+  seed-sample: ${SEED_SAMPLE:true}
+  execution:
+    url: ${EXEC_URL:}                   # e.g. http://10.0.0.12:9000 ; blank = running code is off
+    token: ${EXEC_TOKEN:}
+  storage:
+    type: ${STORAGE_TYPE:local}         # local | s3
+    local-dir: ${STORAGE_DIR:./data/assets}
+    s3-bucket: ${S3_BUCKET:}
+    s3-region: ${AWS_REGION:ap-south-1}
+    max-html-bytes: ${MAX_HTML_BYTES:2097152}
